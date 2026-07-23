@@ -59,7 +59,7 @@
 
 Чтобы установить анализатор:
 
-1. На компьютере, имеющем доступ в интернет, скачайте [архив с анализатором](https://update.ptsecurity.com/api/v6/products/AI.INFRASTRUCTURE.INSTALLATOR.zip/2.7.0.567/download/AI.INFRASTRUCTURE.INSTALLATOR.2.7.0.567.zip).
+1. На компьютере, имеющем доступ в интернет, скачайте [архив с анализатором](https://update.ptsecurity.com/api/v6/products/AI.INFRASTRUCTURE.INSTALLATOR.zip/2.8.1.1162/download/AI.INFRASTRUCTURE.INSTALLATOR.2.8.1.1162.zip).
 
 1. На целевом компьютере откройте проводник и перейдите по пути:
 
