@@ -1,6 +1,6 @@
 <div align="right">
   <p>
-    <a href="https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.1.0/README.md">English</a> | <strong>Русский</strong>
+    <a href="https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.2.0/README.md">English</a> | <strong>Русский</strong>
   </p>
 </div>
 
@@ -8,7 +8,7 @@
 
 Плагин PT Application Inspector находит уязвимости и недокументированные функции в исходном коде приложения. Он помогает разработчикам выявлять проблемы безопасности уже на ранних этапах разработки. Плагин поддерживает следующие языки: C#, Go, Java, JavaScript, Kotlin, PHP, Python, Ruby, Scala, SQL, Solidity, TypeScript, C/C++, Objective-C и Swift.
 
-***Примечание.** Это альфа-версия (Preview). На данный момент реализованы основные возможности: локальное сканирование кода, визуализация найденных уязвимостей и управление их статусами (триаж). Более продвинутые функции, включая интеграцию с сервером, появятся в будущих обновлениях.*
+***Примечание.** Это бета-версия. На данный момент реализованы основные возможности: локальное и удаленное сканирование кода, интеграция с PT AI Enterprise Server, визуализация найденных уязвимостей и управление их статусами (триаж).*
 
 ## Ключевые возможности
 
@@ -59,7 +59,7 @@
 
 Чтобы установить анализатор:
 
-1. На компьютере, имеющем доступ в интернет, скачайте [архив с анализатором](https://update.ptsecurity.com/api/v6/products/AI.INFRASTRUCTURE.INSTALLATOR.zip/2.7.0.567/download/AI.INFRASTRUCTURE.INSTALLATOR.2.7.0.567.zip).
+1. На компьютере, имеющем доступ в интернет, скачайте [архив с анализатором](https://update.ptsecurity.com/api/v6/products/AI.INFRASTRUCTURE.INSTALLATOR.zip/2.8.1.1162/download/AI.INFRASTRUCTURE.INSTALLATOR.2.8.1.1162.zip).
 
 1. На целевом компьютере откройте проводник и перейдите по пути:
 
@@ -81,7 +81,7 @@
 
 После включения плагина и установки анализатора окно инструментов **PT Application Inspector** открывается автоматически.
 
-Запуск сканирования проекта осуществляется по кнопкам ![pic](https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.1.0/media/readme/start-scan.png?raw=true) и ![pic](https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.1.0/media/readme/start-full-scan.png?raw=true).
+Запуск сканирования проекта осуществляется по кнопкам ![pic](https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.2.0/media/readme/start-scan.png?raw=true) и ![pic](https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.2.0/media/readme/start-full-scan.png?raw=true).
 
 Отслеживать прогресс сканирования можно на вкладке **Вывод**. Первое сканирование обычно занимает больше времени из-за первоначальной нагрузки на базу данных уязвимых компонентов.
 
@@ -122,8 +122,38 @@
 * Фильтровать уязвимости по уровню опасности, статусу и исключению из результатов сканирования по кнопке **Фильтр** в окне инструментов **PT Application Inspector**.
 * Исключать уязвимости из результатов сканирования. Исключенные уязвимости по умолчанию скрыты в результатах сканирования, но их можно просмотреть с помощью фильтров.
 
-![Управление уязвимостями](https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.1.0/media/readme/vulnerability_managment.gif?raw=true)
+![Управление уязвимостями](https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.2.0/media/readme/vulnerability_managment.gif?raw=true)
 
+## Интеграция с PT AI Enterprise Edition
+
+Плагин PT Application Inspector может быть интегрирован с PT AI Enterprise Edition. Интеграция позволяет нескольким членам команды одновременно работать с уязвимостями и их статусами в IDE и веб-интерфейсе PT AI Enterprise Edition, тем самым повышая безопасность кода.
+
+Для настройки интеграции:
+
+1. Подключитесь к PT AI Enterprise Server через пользовательский интерфейс плагина.
+2. Введите URL-адрес PT AI Enterprise Server и авторизуйтесь в PT AI Enterprise Edition.
+
+   ![Подключение к PT AI Enterprise Server](https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.2.0/media/readme/AI-connect-to-server.gif?raw=true)
+
+3. Выполните требуемый сценарий интеграции:
+
+   * Создайте проект на PT AI Enterprise Server, загрузив локальный исходный код.
+
+   ![Загрузка исходного кода](https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.2.0/media/readme/AI-create-project.gif?raw=true)
+
+   * Синхронизируйте локальный проект с проектом в PT AI Enterprise Server.
+
+   ![Синхронизация проектов](https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.2.0/media/readme/AI-map-project.gif?raw=true)
+
+   * Отправьте локальный проект на сканирование в PT AI Enterprise Server с сохранением или без сохранения результатов на сервере.
+
+   ![Удаленное сканирование](https://github.com/POSIdev-community/AI.Plugin.VisualStudio/blob/release/0.2.0/media/readme/AI-remote-scan.gif?raw=true)
+
+4. Работайте с кодом, сканируйте, подтверждайте и отклоняйте уязвимости как обычно.
+
+При синхронизации локального проекта с PT AI Enterprise Server, если статусы уязвимостей различаются, вы можете выбрать, какие статусы принять. После установления синхронизации статусы обновляются в реальном времени: подтверждение или отклонение уязвимости в IDE мгновенно отражается на сервере, и наоборот — любое изменение статуса на сервере сразу отображается в плагине.
+
+Для получения дополнительной информации об интеграции см. Руководство пользователя PT AI Enterprise Edition.
 
 ## Параметры плагина
 
@@ -136,6 +166,7 @@
 * **Максимальное количество файлов журнала** — количество хранимых на жестком диске файлов журнала. По умолчанию — 100.
 * **Срок хранения файлов журнала (в днях)** — количество дней, по истечении которых файлы журнала автоматически удалятся. По умолчанию — 30.
 * **Количество хранимых результатов сканирования** — максимальное количество результатов сканирования, сохраненных в истории. По умолчанию — не ограничено. Если лимит превышен, каждый новый результат сканирования удаляет самый старый результат.
+* **Действия с новыми результатами сканирования на сервере PT AI** — поведение расширения при получении новых результатов сканирования от PT AI Enterprise Server, если настроена синхронизация с проектом. По умолчанию — **Уведомлять о новых результатах сканирования**.
 
 ## Требования
 
